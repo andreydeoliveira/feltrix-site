@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feltrix Publisher — connecting</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="Feltrix" width="96" height="96">
+  <h1>Feltrix Publisher</h1>
+  <p id="msg">Finishing the connection with TikTok…</p>
+  <p><small>This page only passes the authorization back to the Feltrix Publisher running on the owner's computer.
+  Nothing is stored here.</small></p>
+</main>
+<script>
+  // The local tool listens on localhost:8766; hand the TikTok response (code/state or error) over to it.
+  var q = location.search;
+  var msg = document.getElementById('msg');
+  if (!q) {
+    msg.textContent = 'No authorization data received.';
+  } else {
+    var p = new URLSearchParams(q);
+    if (p.get('error')) msg.textContent = 'TikTok returned: ' + p.get('error') + '. You can close this page.';
+    location.replace('http://localhost:8766/callback' + q);
+  }
+</script>
+</body>
+</html>
